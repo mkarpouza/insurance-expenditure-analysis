@@ -20,12 +20,13 @@ FROM insurance_expenditure_greece_2008_2020;
 SELECT DISTINCT category_type 
 FROM insurance_expenditure_greece_2008_2020;
 
--- 3. Average insurance expenditure per year
+-- 3. Average monthly household insurance expenditure per year (all households)
 SELECT 
     year, 
-    AVG(insurance_expenditure) AS avg_expenditure
+    SUM(insurance_expenditure) AS total_expenditure
 FROM insurance_expenditure_greece_2008_2020 
-GROUP BY year;
+GROUP BY year
+ORDER BY year;
 
 -- 4. Average insurance expenditure by insurance type and year
 SELECT 
@@ -33,6 +34,7 @@ SELECT
     insurance_type, 
     AVG(insurance_expenditure) AS avg_expenditure 
 FROM insurance_expenditure_greece_2008_2020 
+WHERE category_type = 'total'
 GROUP BY year, insurance_type 
 ORDER BY year, avg_expenditure DESC;
 
